@@ -4,7 +4,7 @@ import os
 
 # 1️⃣ Load model first
 try:
-    model_path = os.path.join(os.path.dirname(_file_), "teja.pkl")
+    model_path = os.path.join(os.path.dirname(__file__), "teja.pkl")
     model = joblib.load(model_path)
 except Exception as e:
     st.error(f"Model failed to load: {e}")
@@ -43,3 +43,4 @@ if st.button("🚀 Predict GPA"):
             st.error(f"Prediction failed: {e}")
     else:
         st.error("Model not loaded!")
+
